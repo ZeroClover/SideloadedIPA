@@ -22,13 +22,7 @@ OpenSpec CLI 管理集成、变更和归档；职责、安全边界与读取路�
 
 ## CLI 与技能
 
-本仓库已用 **OpenSpec CLI 1.14.0** 更新 Claude Code 和 Codex 集成。
-
-- Codex 技能源：`.agents/skills/openspec-*/SKILL.md`。
-- Claude Code 本地集成：`.claude/skills/openspec-*/SKILL.md` 与 `.claude/commands/opsx/`，由 CLI 生成；该目录按仓库策略忽略。
-- 已移除重复的 `.codex/skills/openspec-*/SKILL.md` 定制副本。
-- `CLAUDE.md` 仅导入 `@AGENTS.md`，不复制项目指令。
-- 经授权，用户级 custom profile 保留 propose/explore/apply/archive 并补充 update；4 个旧 Codex 全局 opsx prompts 已核对后移除。
+使用 `openspec init --scope project --tools claude,agents` 生成项目技能。通用 Agent 从 `.agents/skills/` 读取，Claude Code 通过 `.claude/skills/` 的链接读取同一份内容。
 
 `openspec-update-change` 技能修订已有变更的规划文件，不修改代码；它与更新 Agent 集成的 `openspec update` CLI 命令不是同一件事。
 
