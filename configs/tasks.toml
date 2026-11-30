@@ -146,6 +146,25 @@ source_bundle_id = "com.minh-ton.Reynard.OpenIn"
 entitlement_mode = "profile"
 
 [[tasks]]
+task_name = "Reloc"
+app_name = "Reloc"
+bundle_id = "io.zeroclover.app.reloc"
+repo_url = "https://github.com/Reukix/Reloc"
+# Every release ships a ready-to-sign unsigned IPA (dev.reloc.ios) as Reloc.ipa;
+# it carries no embedded profile, code signature, or source entitlements, and the
+# Payload holds a single app with no extensions, so the root mapping and profile
+# entitlements come from the fixed defaults and no [tasks.signing] block is needed.
+release_glob = "Reloc.ipa"
+slug = "Reloc"
+# Contents.json names AppIcon.png as the 1024x1024 universal master.
+icon_path = "Reloc/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+# Published without prior device acceptance (owner decision). Location injection
+# needs the MFi-v3 credentials the release bundles at MFi/identity.pk8 and
+# MFi/certificate.p7b; resigning preserves them, but replacing them is an
+# upstream build-time step, not something this pipeline can repair.
+publication_enabled = true
+
+[[tasks]]
 task_name = "StikDebug"
 app_name = "StikDebug"
 bundle_id = "io.zeroclover.app.stikdebug"
