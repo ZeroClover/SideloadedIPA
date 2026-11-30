@@ -63,8 +63,24 @@ publisher active. Read [Publication](publication.md) for recovery and retention.
 
 ## GitHub Actions
 
-.github/workflows/sign-and-upload.yml runs daily at 02:00 UTC and supports manual
-workflow_dispatch. Inspect its current inputs and publication gates before dispatch:
+`.github/workflows/sign-and-upload.yml` runs on pushes to `master` that change
+`configs/tasks.toml` or files under `configs/signing/`. The daily run at 02:00 UTC
+picks up releases from upstream repositories without notifications.
+
+For an App repository you maintain, add the following step to its release job
+after the release is published and its IPA asset has finished uploading. Store a
+fine-grained token scoped to `ZeroClover/SideloadedIPA` with `Contents: write`
+as the upstream secret `SIDELOADEDIPA_DISPATCH_TOKEN`.
+
+```yaml
+- name: Notify SideloadedIPA
+  env:
+    GH_TOKEN: ${{ secrets.SIDELOADEDIPA_DISPATCH_TOKEN }}
+  run: gh api --method POST repos/ZeroClover/SideloadedIPA/dispatches -f event_type=sign_ipas
+```
+
+The notification starts a normal run using the configured sources and signing
+cache. For a manual run, inspect the workflow inputs and publication gates first.
 
 ```bash
 gh workflow run sign-and-upload.yml

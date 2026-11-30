@@ -1,6 +1,11 @@
 name: Sign and Upload IPAs
 
 on:
+  push:
+    branches: [master]
+    paths:
+      - 'configs/tasks.toml'
+      - 'configs/signing/**'
   schedule:
     - cron: "0 2 * * *" # Daily at 02:00 UTC
   workflow_dispatch:
