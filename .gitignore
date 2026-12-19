@@ -27,11 +27,7 @@ ENV/
 .DS_Store
 
 # Local configuration
-/.claude/*
-!/.claude/skills/
-/.claude/skills/*
-!/.claude/skills/openspec
-!/.claude/skills/openspec-*
+/.claude/
 
 # Serena MCP
 .serena/

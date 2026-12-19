@@ -20,7 +20,7 @@ ordinary tasks start with the task router in [AGENTS.md](../AGENTS.md).
 | [Operations](operator-runbook.md) | CLI, workflow dispatch, qualification | cli.py, tools/qualify_backend.py |
 | [Publication](publication.md) | Registry, retention and recovery | pipeline/publication_service.py, web/lib/revalidation.ts |
 | [Troubleshooting](troubleshooting.md) | Diagnosis without bypassing gates | errors.py, tests/ |
-| [OpenSpec](openspec.md) | Requirements and change lifecycle | openspec/config.yaml, .agents/skills/ |
+| [OpenSpec](openspec.md) | Requirements and change lifecycle | openspec/config.yaml |
 | [Capabilities](specifications.md) | Select baseline requirements | openspec/specs/ |
 
 Implementation anchors are repository-relative (Python module paths without a

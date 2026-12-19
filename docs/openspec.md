@@ -22,11 +22,11 @@ OpenSpec CLI 管理集成、变更和归档；职责、安全边界与读取路�
 
 ## CLI 与技能
 
-使用 `openspec init --scope project --tools claude,agents` 生成项目技能。通用 Agent 从 `.agents/skills/` 读取，Claude Code 通过 `.claude/skills/` 的链接读取同一份内容。
+OpenSpec 技能安装在用户级别，仓库不保存生成的技能；不要在本仓库运行 `openspec init` 或 `openspec update` 生成项目级技能。
 
 `openspec-update-change` 技能修订已有变更的规划文件，不修改代码；它与更新 Agent 集成的 `openspec update` CLI 命令不是同一件事。
 
-遵循当前技能和 CLI 帮助，不维护第三份提案/执行/归档流程。换新环境时用 CLI 更新本地集成，不手工改生成技能。
+遵循当前技能和 CLI 帮助，不维护第三份提案/执行/归档流程。
 
 常用查询与验证：
 
@@ -45,7 +45,7 @@ openspec validate --all --strict --no-interactive
 
 三者独立：
 
-- `openspec update` 更新 Agent 集成，不同步规范也不归档。
+- `openspec update` 更新 Agent 集成，不同步规范也不归档；本仓库不保存集成文件，不在此运行。
 - `openspec-sync-specs` 技能由 Agent 语义合并 delta 到 baseline；不是 `openspec sync` 子命令。
 - `openspec archive <change>` 校验并归档，可按 CLI 提示同步规范；已经同步时应报告零变更。
 
