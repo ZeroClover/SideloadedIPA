@@ -39,8 +39,8 @@ jobs:
     env:
       ZSIGN_SOURCE_COMMIT: "9299685bab7ef99827e06e5dfda93af747386590"
       ZSIGN_SOURCE_SHA256: "97bcc2dbbc0dc5f092dc4a33cbe1f9fdbd5c83bdc291da23db45044d4396270e"
-      ASC_VERSION: "6.0.0"
-      ASC_LINUX_AMD64_SHA256: "3a38757cc7e93e572f8da4b918aaed2ed70b3640393a5173ce059a404456b729"
+      ASC_VERSION: "7.21.5"
+      ASC_LINUX_AMD64_SHA256: "c3b634b4cd4b9043b93af1edbb77a773e348f3ca7f3f7174a7fb7c5cef3ad23b"
       ASC_TELEMETRY_DISABLED: "1"
       # Signing region pinned to the bucket's location hint.
       R2_REGION: apac
@@ -53,10 +53,10 @@ jobs:
           persist-credentials: false
 
       - name: Set up Python & uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version-file: "pyproject.toml"
-          python-version: "3.14.10"
+          version: "0.14.0"
+          python-version: "3.15.3"
           enable-cache: true
           cache-dependency-glob: "uv.lock"
 
@@ -64,7 +64,7 @@ jobs:
         run: |
           set -euo pipefail
           uv sync --frozen
-          test "$(uv --version | awk '{print $2}')" = "0.13.6"
+          test "$(uv --version | awk '{print $2}')" = "0.14.0"
           test "$(uv run --frozen python -c 'import platform; print(platform.python_version())')" = "$(tr -d '\n' < .python-version)"
 
       - name: Restore signing cache

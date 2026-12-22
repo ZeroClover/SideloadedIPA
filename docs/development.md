@@ -10,7 +10,7 @@ use [Architecture](architecture.md); credentials are in [Environment](environmen
 - Required CI gates: .github/workflows/pr-checks.yml (static checks, audits, builds)
   and .github/workflows/tests.yml (every test suite).
 
-Python uses 3.14-compatible syntax, strict mypy, Black at 100 columns and isort's
+Python uses 3.15-compatible syntax, strict mypy, Black at 100 columns and isort's
 Black profile. Domain values are typed and immutable. Use pathlib and argv-list
 subprocesses; reuse existing JSON/digest, atomic-write, retry and redaction
 primitives. There is no configured Ruff gate.

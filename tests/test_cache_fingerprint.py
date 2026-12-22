@@ -130,7 +130,7 @@ def inputs() -> FixtureInputs:
         (profile,),
         plan,
         "9" * 64,
-        (ToolFingerprint("asc", "6.0.0", "a" * 64),),
+        (ToolFingerprint("asc", "7.21.5", "a" * 64),),
     )
 
 

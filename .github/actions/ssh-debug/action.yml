@@ -8,11 +8,11 @@ inputs:
   cloudflared-version:
     description: cloudflared release version
     required: false
-    default: "2026.10.5"
+    default: "2026.12.2"
   cloudflared-sha256:
     description: Expected SHA-256 checksum for the cloudflared binary
     required: false
-    default: e1bc0cf084fd9e590554fe769a86b1db46701c3f847a43d902f7b974a4e16298
+    default: 758796d8fdea3c095a6899865e50a7a80b99d12d63a6e0e881ac14dcb1da51c2
 
 runs:
   using: composite
