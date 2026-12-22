@@ -47,6 +47,10 @@ POST /api/revalidate requires X-Revalidate-Secret matching web REVALIDATE_SECRET
 non-cacheable 401. Authenticated POST expires the apps tag immediately using
 { expire: 0 }, not stale-while-revalidate. Deploy publisher and route together.
 
+Vercel deploys master to production only when the head commit has a verified
+signature. GitHub's rebase merge rewrites commits without one, so the deployment is
+blocked; merge pull requests with squash or a merge commit instead.
+
 R2 catalog and GC JSON use Cache-Control: no-store. Exempt these paths from CDN cache
 overrides and purge old cached catalog once during an authorized rollout. Next
 owns the tagged catalog cache: 60-second refresh interval, 10-second origin timeout.
