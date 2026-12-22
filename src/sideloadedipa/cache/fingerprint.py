@@ -18,7 +18,7 @@ from sideloadedipa.domain import (
 )
 from sideloadedipa.util.atomics import json_sha256
 
-CACHE_FINGERPRINT_SCHEMA_VERSION = 2
+CACHE_FINGERPRINT_SCHEMA_VERSION = 3
 
 
 @dataclass(frozen=True, slots=True)
@@ -65,9 +65,9 @@ def _component_document(
         "target_bundle_ids": sorted(
             node.target_bundle_id for node in plan.nodes if node.target_bundle_id is not None
         ),
+        # The manifest and snapshot digests cover the whole Apple account, so including
+        # either would let an unrelated App ID or profile invalidate this task.
         "apple_resources": {
-            "snapshot_sha256": resource_manifest.snapshot_sha256,
-            "manifest_sha256": resource_manifest.manifest_sha256,
             "profiles": [
                 {
                     "target_bundle_id": entry.target_bundle_id,

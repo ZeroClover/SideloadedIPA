@@ -166,10 +166,14 @@ def test_every_cache_input_category_changes_the_fingerprint() -> None:
     mutations.append(
         replace(original, entitlement_template_sha256=(("configs/app.plist", "0" * 64),))
     )
+    entry = original.resource_manifest.entries[0]
     mutations.append(
         replace(
             original,
-            resource_manifest=replace(original.resource_manifest, manifest_sha256="0" * 64),
+            resource_manifest=replace(
+                original.resource_manifest,
+                entries=(replace(entry, profile_resource_id="OTHER"),),
+            ),
         )
     )
     profile = original.profiles[0]
@@ -211,3 +215,15 @@ def test_unrelated_task_fingerprint_remains_stable() -> None:
 
     assert build(first).sha256 != build(inputs()).sha256
     assert build(unrelated) == before
+
+
+def test_unrelated_apple_account_change_keeps_the_fingerprint() -> None:
+    original = inputs()
+    changed = replace(
+        original,
+        resource_manifest=replace(
+            original.resource_manifest, snapshot_sha256="0" * 64, manifest_sha256="0" * 64
+        ),
+    )
+
+    assert build(changed) == build(original)

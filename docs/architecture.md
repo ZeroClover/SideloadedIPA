@@ -48,8 +48,9 @@ eligibility and entitlement policy must agree before signing.
 ## Cache and independent verification
 
 cache/fingerprint.py and pipeline/stages/signing_cache.py own signing identity:
-source/inventory, policy/templates, Apple/profile/certificate inputs and qualified
-backend identity. Compare semantic/digest contracts before changing serialization.
+source/inventory, policy/templates, the task's own Apple/profile/certificate inputs
+and qualified backend identity, but not account-wide Apple state. Compare
+semantic/digest contracts before changing serialization.
 Promoting a verified index deletes every cached artifact it does not reference, so
 the cache holds one signed IPA per task.
 
