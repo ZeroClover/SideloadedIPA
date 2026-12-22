@@ -149,19 +149,20 @@ entitlement_mode = "profile"
 task_name = "Reloc"
 app_name = "Reloc"
 bundle_id = "io.zeroclover.app.reloc"
-repo_url = "https://github.com/Reukix/Reloc"
-# Every release ships a ready-to-sign unsigned IPA (dev.reloc.ios) as Reloc.ipa;
-# it carries no embedded profile, code signature, or source entitlements, and the
-# Payload holds a single app with no extensions, so the root mapping and profile
-# entitlements come from the fixed defaults and no [tasks.signing] block is needed.
-release_glob = "Reloc.ipa"
+# iReloc continues the discontinued Reukix/Reloc, which withdrew its IPAs.
+repo_url = "https://github.com/copymuse/iReloc"
+# Upstream names the asset with its version (iReloc-v1.1.0.ipa). The unsigned IPA
+# (com.ireloc.ios) holds a single app with no extensions, so the root mapping and
+# profile entitlements come from the fixed defaults and no [tasks.signing] block
+# is needed.
+release_glob = "iReloc-v*.ipa"
 slug = "Reloc"
-# Contents.json names AppIcon.png as the 1024x1024 universal master.
-icon_path = "Reloc/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
-# Published without prior device acceptance (owner decision). Location injection
-# needs the MFi-v3 credentials the release bundles at MFi/identity.pk8 and
-# MFi/certificate.p7b; resigning preserves them, but replacing them is an
-# upstream build-time step, not something this pipeline can repair.
+# Contents.json names this file as the light 1024x1024 universal master.
+icon_path = "iReloc/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024-appleMapsLight.png"
+# Published without prior device acceptance (owner decision). The MFi-v3
+# credentials are encrypted inside the executable and unlock only while its
+# __TEXT,__text seal is intact and no extra dylib is loaded. Resigning and
+# changing the bundle ID are fine; patching code or injecting dylibs is not.
 publication_enabled = true
 
 [[tasks]]
@@ -175,6 +176,19 @@ slug = "StikDebug"
 # icon out of the signed IPA instead.
 icon_path = "ipa:"
 publication_enabled = true
+
+[tasks.signing]
+
+[[tasks.signing.bundles]]
+source_bundle_id = "com.stik.stikdebug"
+target_bundle_id = "io.zeroclover.app.stikdebug"
+role = "root"
+entitlement_mode = "profile"
+
+# Live Activity extension; it shares no App Group with the root app.
+[[tasks.signing.bundles]]
+source_bundle_id = "com.stik.stikdebug.KeepAliveWidget"
+entitlement_mode = "profile"
 
 [[tasks]]
 task_name = "Jego"
