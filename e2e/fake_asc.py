@@ -24,7 +24,7 @@ from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.serialization import Encoding, pkcs7
 
-VERSION = "6.0.0 (commit: e2e, date: 2026-01-01T00:00:00Z)"
+VERSION = "7.21.5 (commit: e2e, date: 2026-01-01T00:00:00Z)"
 CAPABILITY_ENTITLEMENTS: dict[str, tuple[str, object]] = {
     "HEALTHKIT": ("com.apple.developer.healthkit", True),
     "INCREASED_MEMORY_LIMIT": ("com.apple.developer.kernel.increased-memory-limit", True),

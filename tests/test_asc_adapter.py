@@ -14,7 +14,7 @@ from sideloadedipa.domain import thaw_json
 from sideloadedipa.errors import AdapterError, ConfigurationError, ErrorCode
 from sideloadedipa.util.subprocesses import SubprocessResult
 
-CONTRACT = Path(__file__).parent / "fixtures" / "asc" / "6.0.0-contract.json"
+CONTRACT = Path(__file__).parent / "fixtures" / "asc" / "7.21.5-contract.json"
 
 
 class RecordingRunner:
@@ -124,7 +124,7 @@ def test_rejects_wrong_version_before_business_command() -> None:
 
     assert caught.value.code is ErrorCode.ADAPTER_VERSION_MISMATCH
     assert caught.value.safe_details[-2:] == (
-        ("expected_version", "6.0.0"),
+        ("expected_version", "7.21.5"),
         ("actual_version", "6.1.0"),
     )
     assert len(runner.calls) == 1
@@ -132,7 +132,7 @@ def test_rejects_wrong_version_before_business_command() -> None:
 
 @pytest.mark.parametrize("stdout", ("", "not json", "[]"))
 def test_rejects_empty_malformed_or_non_object_json(stdout: str) -> None:
-    runner = RecordingRunner((result("6.0.0"), result(stdout)))
+    runner = RecordingRunner((result("7.21.5"), result(stdout)))
 
     with pytest.raises(AdapterError) as caught:
         AscClient(runner=runner).run_json(("profiles", "list"))
@@ -141,7 +141,7 @@ def test_rejects_empty_malformed_or_non_object_json(stdout: str) -> None:
 
 
 def test_allows_explicitly_empty_delete_response() -> None:
-    runner = RecordingRunner((result("6.0.0"), result("")))
+    runner = RecordingRunner((result("7.21.5"), result("")))
 
     response = AscClient(runner=runner).run_json(
         ("profiles", "delete", "--id", "PROFILE", "--confirm"),
@@ -164,7 +164,7 @@ def test_allows_explicitly_empty_delete_response() -> None:
     ],
 )
 def test_maps_documented_asc_exit_codes(exit_code: int, expected_code: ErrorCode) -> None:
-    runner = RecordingRunner((result("6.0.0"), command_error(exit_code)))
+    runner = RecordingRunner((result("7.21.5"), command_error(exit_code)))
 
     with pytest.raises(AdapterError) as caught:
         AscClient(runner=runner).run_json(("devices", "list"), paginate=True)
@@ -176,7 +176,7 @@ def test_maps_documented_asc_exit_codes(exit_code: int, expected_code: ErrorCode
 
 
 def test_authorization_failure_directs_operator_to_roles_and_agreements() -> None:
-    runner = RecordingRunner((result("6.0.0"), command_error(3)))
+    runner = RecordingRunner((result("7.21.5"), command_error(3)))
 
     with pytest.raises(AdapterError) as caught:
         AscClient(runner=runner).run_json(("profiles", "list"), paginate=True)

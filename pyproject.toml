@@ -2,10 +2,10 @@
 name = "sideloadedipa"
 version = "1.0.0"
 description = "Automated iOS IPA signing and OTA distribution pipeline"
-requires-python = ">=3.14"
+requires-python = ">=3.15"
 dependencies = [
-    "boto3>=1.43.121",
-    "cryptography==50.0.2",
+    "boto3>=1.45.6",
+    "cryptography==51.0.1",
     "lief==1.0.0",
     "pillow>=13.0.0",
     "pyasn1==0.6.5",
@@ -20,10 +20,10 @@ sideloadedipa-qualify-backend = "sideloadedipa.tools.qualify_backend:main"
 dev = [
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
-    "mypy>=2.4.1",
-    "black>=26.10.1",
+    "mypy>=2.5.0",
+    "black>=26.12.0",
     "isort>=9.0.2",
-    "zizmor==1.31.1",
+    "zizmor==1.33.1",
 ]
 
 [build-system]
@@ -42,7 +42,7 @@ include = [
 packages = ["src/sideloadedipa"]
 
 [tool.uv]
-required-version = "==0.13.6"
+required-version = ">=0.13.7"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -59,7 +59,7 @@ addopts = [
 ]
 
 [tool.mypy]
-python_version = "3.14"
+python_version = "3.15"
 strict = true
 warn_return_any = true
 warn_unused_configs = true
@@ -71,7 +71,7 @@ disallow_untyped_defs = false
 
 [tool.black]
 line-length = 100
-target-version = ["py314"]
+target-version = ["py315"]
 include = '\.pyi?$'
 extend-exclude = '''
 /(
