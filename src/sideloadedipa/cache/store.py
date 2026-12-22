@@ -42,3 +42,18 @@ class SigningCacheStore:
     def save(self, index: CacheIndex) -> None:
         payload = canonical_cache_index_json(index) + b"\n"
         atomic_write_bytes(self.index_path, payload)
+
+    def prune(self, index: CacheIndex) -> None:
+        """Delete signed artifacts and reports that no index record references."""
+
+        retained = {
+            path
+            for record in index.records
+            for path in (
+                self.artifact_path(record.task_name, record.fingerprint_sha256),
+                self.signing_report_path(record.task_name, record.fingerprint_sha256),
+            )
+        }
+        for path in (self.root / "signed-artifacts").glob("*/*"):
+            if path not in retained:
+                path.unlink()

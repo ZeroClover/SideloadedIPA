@@ -382,3 +382,4 @@ class SigningStage:
                 remediation="complete verification before promoting the cache index",
             )
         self.cache().save(pending)
+        self.cache().prune(pending)
