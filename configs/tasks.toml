@@ -76,6 +76,17 @@ icon_path = "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x
 publication_enabled = true
 
 [[tasks]]
+task_name = "PiliNara"
+app_name = "PiliNara"
+bundle_id = "io.zeroclover.app.pilinara"
+repo_url = "https://github.com/Starfallan/PiliNara"
+release_glob = "PiliNara_ios_*.ipa"
+slug = "PiliNara"
+icon_path = "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png"
+# Publication enabled before device acceptance by owner decision.
+publication_enabled = true
+
+[[tasks]]
 task_name = "LiveContainer"
 app_name = "LiveContainer"
 bundle_id = "io.zeroclover.app.livecontainer"
