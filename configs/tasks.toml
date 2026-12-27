@@ -257,3 +257,37 @@ entitlement_mode = "profile"
 source_bundle_id = "com.huami.gestultx.ShareExtension"
 required_capabilities = ["APP_GROUPS"]
 entitlement_mode = "profile"
+
+[[tasks]]
+task_name = "CarrierSwitch"
+app_name = "CarrierSwitch"
+bundle_id = "io.zeroclover.app.carrierswitch"
+repo_url = "https://github.com/campsv/CarrierSwitch"
+# The release also ships CarrierSwitch-hotd0g-only.ipa and
+# CarrierSwitch-trollstore.tipa; only the standard App Group build is signed.
+release_glob = "CarrierSwitch.ipa"
+slug = "CarrierSwitch"
+icon_path = "CarrierSwitch/Assets.xcassets/AppIcon.appiconset/AppIcon1024.png"
+# Published without prior device acceptance (owner decision). It rewrites the
+# Carrier1Bundle/Carrier2Bundle symlinks under Library/Carrier Bundles/BundleLinks
+# and needs a reboot; the development-signed build only gains file access through
+# worse_query on iOS 26.0-26.7.3 / 27.0-27.3 beta 1 and hotd0g on iOS 27.
+# iOS 15-18 needs upstream's TrollStore build instead.
+publication_enabled = true
+
+[tasks.signing]
+# The Account Holder confirmed this group is registered and assigned to the App
+# ID. Generated profiles still have to authorize the exact group.
+manual_app_group_associations = ["shared"]
+
+# The standard build reads its App Group from its own entitlements at runtime;
+# without the group it falls back to hotd0g only.
+[tasks.signing.app_groups]
+shared = "group.io.zeroclover.app.carrierswitch"
+
+[[tasks.signing.bundles]]
+source_bundle_id = "com.aaron.carrierswitch"
+target_bundle_id = "io.zeroclover.app.carrierswitch"
+role = "root"
+required_capabilities = ["APP_GROUPS"]
+entitlement_mode = "profile"
